@@ -1,4 +1,4 @@
-import { LoaderCircle, PawPrint, Trash2, X } from 'lucide-react';
+import { PawPrint, X } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 
@@ -33,37 +33,33 @@ export function SightingDetails({ age, onClose, onDelete }: SightingDetailsProps
   return (
     <section
       aria-label="Sighting details"
-      className="bg-background/90 flex items-start gap-3 rounded-2xl px-4 py-3 shadow-lg ring-1 ring-black/5 backdrop-blur-md"
+      className="bg-background/90 flex items-center gap-3 rounded-2xl px-4 py-3 shadow-lg ring-1 ring-black/5 backdrop-blur-md"
     >
       <span className="bg-brand text-brand-foreground grid size-9 shrink-0 place-items-center rounded-xl">
         <PawPrint className="size-5" aria-hidden />
       </span>
-      <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
-        <div>
-          <p className="text-base leading-tight font-semibold">Coyote seen {age}</p>
-          {onDelete ? <p className="text-muted-foreground text-sm">You reported this</p> : null}
-        </div>
+      <div className="min-w-0 flex-1">
+        <p className="text-base leading-tight font-semibold">Coyote seen {age}</p>
         {onDelete ? (
-          <>
-            <Button
-              variant="destructive"
-              size="sm"
+          <p className="text-muted-foreground flex items-center gap-1.5 text-sm">
+            You reported this
+            <span aria-hidden>·</span>
+            {/* A quiet text action: deleting is rare, so it shouldn't be the loudest thing here.
+                Padding widens the tap target without changing the look. */}
+            <button
+              type="button"
               disabled={deleting}
               onClick={() => void remove()}
+              className="text-destructive -mx-1 rounded px-1 py-1 font-medium hover:underline disabled:opacity-60"
             >
-              {deleting ? (
-                <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden />
-              ) : (
-                <Trash2 aria-hidden />
-              )}
-              Delete
-            </Button>
-            {error ? (
-              <p role="alert" className="text-destructive text-sm">
-                {error}
-              </p>
-            ) : null}
-          </>
+              {deleting ? 'Deleting…' : 'Delete'}
+            </button>
+          </p>
+        ) : null}
+        {error ? (
+          <p role="alert" className="text-destructive text-sm">
+            {error}
+          </p>
         ) : null}
       </div>
       <Button variant="ghost" size="icon" aria-label="Close" className="-mr-2" onClick={onClose}>
