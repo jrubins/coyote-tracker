@@ -14,3 +14,14 @@ model Item {
 
   @@index([userId, createdAt])
 }
+
+// A coyote sighting. Public and anonymous: there are no accounts, so no owner. Coordinates
+// are stored already rounded (see the sightings service), never the reporter's exact position.
+model Sighting {
+  id        Int      @id @default(autoincrement())
+  latitude  Float
+  longitude Float
+  createdAt DateTime @default(now()) @onCreate(now())
+
+  @@index([createdAt])
+}

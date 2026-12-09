@@ -17,6 +17,8 @@ import { healthRouter } from './features/health/health.routes.ts';
 import { createHealthService } from './features/health/health.service.ts';
 import { createItemsService } from './features/items/items.service.ts';
 import { itemsRouter } from './features/items/items.routes.ts';
+import { createSightingsService } from './features/sightings/sightings.service.ts';
+import { sightingsRouter } from './features/sightings/sightings.routes.ts';
 import { mcpHandlers, mcpMetadataRouter } from './features/mcp/mcp.routes.ts';
 import { errorHandler, notFoundHandler } from './middleware/error-handler.ts';
 
@@ -91,6 +93,8 @@ export function createApp({
 
   // --- Public ------------------------------------------------------------------------------
   app.use('/health', healthRouter(createHealthService(db, config.VERCEL_GIT_COMMIT_SHA ?? 'dev')));
+  // Coyote sightings are anonymous: anyone can see and report them.
+  app.use('/sightings', sightingsRouter(createSightingsService(db)));
   if (config.AUTHKIT_DOMAIN) {
     app.use(mcpMetadataRouter(config.MCP_RESOURCE_URL, config.AUTHKIT_DOMAIN));
   }
