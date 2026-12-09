@@ -7,7 +7,7 @@ import {
   useMap,
 } from '@vis.gl/react-google-maps';
 import { cn } from 'cn';
-import { MapPinOff, PawPrint } from 'lucide-react';
+import { MapPin, MapPinOff, PawPrint } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Position } from './current-position';
 import { timeAgo } from './time-ago';
@@ -26,11 +26,26 @@ interface SightingsMapProps {
   apiKey: string | undefined;
   /** Google Maps Map ID: required for the custom (Advanced) markers. */
   mapId: string | undefined;
+  /** A spot picked by tapping the map, not yet reported. */
+  picked?: Position | null;
+  /** Called with the tapped spot when the map is tapped. */
+  onPick?: (position: Position) => void;
   now?: Date;
 }
 
-/** The map of recent sightings. Pins from the last 24 hours pulse; older ones are faded. */
-export function SightingsMap({ sightings, viewer, apiKey, mapId, now }: SightingsMapProps) {
+/**
+ * The map of recent sightings. Pins from the last 24 hours pulse; older ones are faded.
+ * Tapping the map picks a spot to report.
+ */
+export function SightingsMap({
+  sightings,
+  viewer,
+  apiKey,
+  mapId,
+  picked,
+  onPick,
+  now,
+}: SightingsMapProps) {
   if (!apiKey || !mapId) {
     return (
       <div
@@ -54,6 +69,10 @@ export function SightingsMap({ sightings, viewer, apiKey, mapId, now }: Sighting
         gestureHandling="greedy"
         clickableIcons={false}
         className="h-full w-full"
+        onClick={(event) => {
+          const latLng = event.detail.latLng;
+          if (latLng) onPick?.({ latitude: latLng.lat, longitude: latLng.lng });
+        }}
       >
         <Pins sightings={sightings} now={now ?? new Date()} />
         {viewer ? (
@@ -67,6 +86,17 @@ export function SightingsMap({ sightings, viewer, apiKey, mapId, now }: Sighting
               <div className="viewer-dot" />
             </AdvancedMarker>
           </>
+        ) : null}
+        {picked ? (
+          // Anchored at its bottom tip, which marks the picked spot.
+          <AdvancedMarker
+            position={{ lat: picked.latitude, lng: picked.longitude }}
+            title="Picked spot"
+            clickable={false}
+            zIndex={3}
+          >
+            <MapPin className="picked-pin" aria-hidden />
+          </AdvancedMarker>
         ) : null}
       </GoogleMap>
     </APIProvider>

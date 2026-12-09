@@ -139,6 +139,15 @@
     opacity: 0;
   }
 }
+/* The spot picked by tapping the map, before it's reported. */
+.picked-pin {
+  width: 44px;
+  height: 44px;
+  fill: var(--brand);
+  color: var(--background);
+  stroke-width: 1.75;
+  filter: drop-shadow(0 2px 4px rgb(0 0 0 / 0.35));
+}
 .viewer-dot {
   width: 18px;
   height: 18px;
