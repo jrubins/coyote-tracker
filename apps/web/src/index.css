@@ -94,8 +94,9 @@
   }
 }
 
-/* Map pins and Leaflet chrome. Leaflet draws these outside React, so they're styled here. */
+/* Map pins. Google Maps places them; their look lives here. */
 .sighting-pin {
+  position: relative;
   display: grid;
   place-items: center;
   border: 2px solid var(--background);
@@ -103,6 +104,7 @@
   background: var(--brand);
   color: var(--brand-foreground);
   box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+  cursor: pointer;
 }
 .sighting-pin svg {
   width: 60%;
@@ -138,28 +140,12 @@
   }
 }
 .viewer-dot {
+  width: 18px;
+  height: 18px;
   border: 3px solid white;
   border-radius: 9999px;
   background: var(--viewer);
   box-shadow:
     0 0 0 8px color-mix(in oklch, var(--viewer) 20%, transparent),
     0 1px 4px rgb(0 0 0 / 0.35);
-}
-.leaflet-container {
-  font-family: inherit;
-  background: var(--muted);
-}
-.leaflet-popup-content-wrapper {
-  border-radius: var(--radius-xl);
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
-}
-.leaflet-popup-content {
-  margin: 10px 14px;
-  font-size: 0.875rem;
-  font-weight: 500;
-}
-.leaflet-control-attribution.leaflet-control {
-  border-radius: var(--radius-md) 0 0 0;
-  background: color-mix(in oklch, var(--background) 75%, transparent);
-  font-size: 10px;
 }

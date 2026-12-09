@@ -97,6 +97,26 @@ variable "database_url_version" {
   default     = 1
 }
 
+# --- Google Maps ---
+
+variable "google_maps_map_id" {
+  description = "Google Maps Map ID (needed for custom markers). Not a secret."
+  type        = string
+}
+
+variable "google_maps_api_key" {
+  description = "Google Maps browser key, restricted to the web app's address. From the GOOGLE_MAPS_API_KEY Actions secret; never stored in state."
+  type        = string
+  sensitive   = true
+  ephemeral   = true
+}
+
+variable "google_maps_api_key_version" {
+  description = "Bump to send a rotated GOOGLE_MAPS_API_KEY to Vercel."
+  type        = number
+  default     = 1
+}
+
 # --- Sentry ---
 
 variable "sentry_organization" {

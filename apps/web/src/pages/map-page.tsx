@@ -7,6 +7,7 @@ import { getCurrentPosition, type Position } from '@/features/sightings/current-
 import { sightingsQueryOptions, useReportSighting } from '@/features/sightings/queries';
 import { ReportButton } from '@/features/sightings/report-button';
 import { SightingsMap } from '@/features/sightings/sightings-map';
+import { env } from '@/lib/env';
 
 /** Floating controls share one look: a frosted card over the map. */
 const floating = 'bg-background/85 shadow-lg ring-1 ring-black/5 backdrop-blur-md';
@@ -30,7 +31,12 @@ export function MapPage() {
   const count = sightings.length;
   return (
     <div className="relative h-full">
-      <SightingsMap sightings={sightings} viewer={viewer} />
+      <SightingsMap
+        sightings={sightings}
+        viewer={viewer}
+        apiKey={env.googleMaps.apiKey}
+        mapId={env.googleMaps.mapId}
+      />
 
       <header
         className={`absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[1000] mx-auto flex max-w-sm items-center gap-3 rounded-2xl px-4 py-3 ${floating}`}
