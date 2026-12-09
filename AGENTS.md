@@ -108,7 +108,9 @@ Not enforced by tooling, so check yourself:
 - **Data is per user.** Every table holding user data has `userId`. Services take the acting
   user's ID as their first argument and filter every query by it; handlers get it from
   `currentUserId(req)` (REST) or the MCP server's `userId`. Another user's row is a 404, never
-  a 403. Only `/health`, MCP discovery and dev sign-in are public.
+  a 403. Only `/health`, MCP discovery, dev sign-in and `/sightings` are public.
+  Coyote sightings are the exception to per-user data: the app has no accounts, so anyone
+  can report one and everyone sees them all (no `userId`; locations rounded to ~100 m).
 - **MCP tools** mirror the REST API: same services, same shared schemas as `inputSchema`. A
   feature an AI assistant should use gets tools in `features/mcp/mcp.tools.ts` and tests in
   `apps/api/test/mcp.test.ts` (connect a real MCP client as a unique user).

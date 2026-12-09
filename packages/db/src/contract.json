@@ -7,6 +7,10 @@
     "Item": {
       "model": "Item",
       "namespace": "public"
+    },
+    "Sighting": {
+      "model": "Sighting",
+      "namespace": "public"
     }
   },
   "domain": {
@@ -79,6 +83,60 @@
               "namespaceId": "public",
               "table": "Item"
             }
+          },
+          "Sighting": {
+            "fields": {
+              "createdAt": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
+                }
+              },
+              "id": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/int4@1",
+                  "kind": "scalar"
+                }
+              },
+              "latitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              },
+              "longitude": {
+                "nullable": false,
+                "type": {
+                  "codecId": "pg/float8@1",
+                  "kind": "scalar"
+                }
+              }
+            },
+            "relations": {},
+            "storage": {
+              "fields": {
+                "createdAt": {
+                  "column": "createdAt"
+                },
+                "id": {
+                  "column": "id"
+                },
+                "latitude": {
+                  "column": "latitude"
+                },
+                "longitude": {
+                  "column": "longitude"
+                }
+              },
+              "namespaceId": "public",
+              "table": "Sighting"
+            }
           }
         }
       }
@@ -149,6 +207,58 @@
                 ]
               },
               "uniques": []
+            },
+            "Sighting": {
+              "columns": {
+                "createdAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "default": {
+                    "expression": "now()",
+                    "kind": "function"
+                  },
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
+                },
+                "id": {
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
+                  "nullable": false
+                },
+                "latitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                },
+                "longitude": {
+                  "codecId": "pg/float8@1",
+                  "dataType": "pg/float8",
+                  "nullable": false
+                }
+              },
+              "foreignKeys": [],
+              "indexes": [
+                {
+                  "columns": [
+                    "createdAt"
+                  ],
+                  "name": "Sighting_createdAt_idx_9575dbd7",
+                  "prefix": "Sighting_createdAt_idx",
+                  "unique": false
+                }
+              ],
+              "primaryKey": {
+                "columns": [
+                  "id"
+                ]
+              },
+              "uniques": []
             }
           }
         },
@@ -156,10 +266,10 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "d66c50f1ad3d9edd716db2f69f1e229877832c8c35121487a8f8e43df1253466"
+    "storageHash": "1e72e16bb29de771dc4d1edaa982f14c3e6d26849f91d16f9b879876a0002377"
   },
   "execution": {
-    "executionHash": "d388457b28c2848c8802c3f452f18b5904772d0acccd84bc3c8e1aa5e02d2104",
+    "executionHash": "89d3979e99e7943013fb09265bc1d211c0e3bf8d1c15c1797f1f6e0a2c6896cf",
     "mutations": {
       "defaults": [
         {
@@ -194,6 +304,20 @@
           "ref": {
             "entry": "Item",
             "field": "updatedAt",
+            "namespace": "public"
+          }
+        },
+        {
+          "onCreate": {
+            "id": "timestampNow",
+            "kind": "generator",
+            "params": {
+              "precision": 3
+            }
+          },
+          "ref": {
+            "entry": "Sighting",
+            "field": "createdAt",
             "namespace": "public"
           }
         }

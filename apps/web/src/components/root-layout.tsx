@@ -1,29 +1,17 @@
-import { Link, Outlet, type ErrorComponentProps } from '@tanstack/react-router';
+import { Outlet, type ErrorComponentProps } from '@tanstack/react-router';
 import { lazy, Suspense } from 'react';
 import { Button } from '@/components/ui/button';
-import { useSession } from '@/lib/session';
-import { UserMenu } from './user-menu';
 
 // Devtools are loaded only in development and never shipped in production bundles.
 const Devtools = import.meta.env.DEV ? lazy(() => import('@/components/devtools')) : () => null;
 
 export function RootLayout() {
-  const { user, signOut } = useSession();
   return (
-    <div className="mx-auto min-h-screen max-w-3xl px-4 py-8">
-      <header className="mb-8 flex items-center gap-6">
-        <span className="font-semibold">App</span>
-        <nav className="flex gap-4 text-sm">
-          <Link to="/" className="text-muted-foreground [&.active]:text-foreground">
-            Home
-          </Link>
-          <Link to="/items" className="text-muted-foreground [&.active]:text-foreground">
-            Items
-          </Link>
-        </nav>
-        {user ? <UserMenu user={user} onSignOut={() => void signOut()} /> : null}
+    <div className="flex h-dvh flex-col">
+      <header className="flex items-center border-b px-4 py-3">
+        <span className="font-semibold">Coyote Tracker</span>
       </header>
-      <main>
+      <main className="min-h-0 flex-1">
         <Outlet />
       </main>
       <Suspense>
@@ -35,7 +23,7 @@ export function RootLayout() {
 
 export function RootError({ error, reset }: ErrorComponentProps) {
   return (
-    <div className="space-y-3">
+    <div className="space-y-3 p-4">
       <p className="font-medium">Something went wrong.</p>
       <p className="text-muted-foreground text-sm">
         {error instanceof Error ? error.message : String(error)}
@@ -48,5 +36,5 @@ export function RootError({ error, reset }: ErrorComponentProps) {
 }
 
 export function NotFound() {
-  return <p className="text-muted-foreground">Page not found.</p>;
+  return <p className="text-muted-foreground p-4">Page not found.</p>;
 }

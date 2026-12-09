@@ -1,6 +1,8 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { HomePage } from '@/pages/home-page';
+import { sightingsQueryOptions } from '@/features/sightings/queries';
+import { MapPage } from '@/pages/map-page';
 
 export const Route = createFileRoute('/')({
-  component: HomePage,
+  loader: ({ context }) => context.queryClient.ensureQueryData(sightingsQueryOptions),
+  component: MapPage,
 });
