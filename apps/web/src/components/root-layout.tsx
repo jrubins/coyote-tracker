@@ -7,11 +7,8 @@ const Devtools = import.meta.env.DEV ? lazy(() => import('@/components/devtools'
 
 export function RootLayout() {
   return (
-    <div className="flex h-dvh flex-col">
-      <header className="flex items-center border-b px-4 py-3">
-        <span className="font-semibold">Coyote Tracker</span>
-      </header>
-      <main className="min-h-0 flex-1">
+    <div className="h-dvh">
+      <main className="h-full">
         <Outlet />
       </main>
       <Suspense>
