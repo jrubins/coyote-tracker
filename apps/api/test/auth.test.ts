@@ -189,6 +189,22 @@ describe('production configuration', () => {
     },
   );
 
+  it('is valid without sign-in (no WorkOS settings at all)', () => {
+    expect(() =>
+      loadConfig({
+        NODE_ENV: 'production',
+        DATABASE_URL: production.DATABASE_URL,
+        WEB_URL: production.WEB_URL,
+      }),
+    ).not.toThrow();
+  });
+
+  it('still requires WEB_URL without sign-in', () => {
+    expect(() =>
+      loadConfig({ NODE_ENV: 'production', DATABASE_URL: production.DATABASE_URL }),
+    ).toThrow(/WEB_URL/);
+  });
+
   it('refuses a short cookie password', () => {
     expect(() => loadConfig({ ...production, WORKOS_COOKIE_PASSWORD: 'short' })).toThrow(
       /WORKOS_COOKIE_PASSWORD/,

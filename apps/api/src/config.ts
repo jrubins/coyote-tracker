@@ -74,16 +74,28 @@ const EnvSchema = z
         message: 'must not be set in production (it allows signing in as any user)',
       });
     }
-    for (const key of [
+    if (!env.WEB_URL) {
+      ctx.addIssue({ code: 'custom', path: ['WEB_URL'], message: 'is required in production' });
+    }
+    // Sign-in (WorkOS) is optional: without it the app runs with only its public routes. When
+    // any WorkOS setting is present, all of them must be, so a half-configured sign-in fails
+    // at startup instead of at someone's first sign-in.
+    const workosKeys = [
       'WORKOS_CLIENT_ID',
       'WORKOS_API_KEY',
       'WORKOS_COOKIE_PASSWORD',
-      'WEB_URL',
       'AUTHKIT_DOMAIN',
       'MCP_RESOURCE_URL',
-    ] as const) {
-      if (!env[key]) {
-        ctx.addIssue({ code: 'custom', path: [key], message: 'is required in production' });
+    ] as const;
+    if (workosKeys.some((key) => env[key])) {
+      for (const key of workosKeys) {
+        if (!env[key]) {
+          ctx.addIssue({
+            code: 'custom',
+            path: [key],
+            message: 'is required in production when sign-in (WorkOS) is configured',
+          });
+        }
       }
     }
   })
