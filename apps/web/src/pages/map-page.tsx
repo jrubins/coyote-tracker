@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { getCurrentPosition, type Position } from '@/features/sightings/current-position';
 import { sightingsQueryOptions, useReportSighting } from '@/features/sightings/queries';
-import { ReportButton } from '@/features/sightings/report-button';
+import { ReportControls } from '@/features/sightings/report-controls';
 import { SightingsMap } from '@/features/sightings/sightings-map';
 import { env } from '@/lib/env';
 
@@ -16,6 +16,9 @@ export function MapPage() {
   const { data: sightings } = useSuspenseQuery(sightingsQueryOptions);
   const reportSighting = useReportSighting();
   const [viewer, setViewer] = useState<Position | null>(null);
+  // A spot tapped on the map, waiting for "Report a coyote here".
+  const [picked, setPicked] = useState<Position | null>(null);
+  const canPick = Boolean(env.googleMaps.apiKey && env.googleMaps.mapId);
 
   // Centre the map on the viewer when they allow it; otherwise it shows the whole country.
   useEffect(() => {
@@ -28,6 +31,12 @@ export function MapPage() {
     await reportSighting.mutateAsync(position);
   }
 
+  async function reportPicked() {
+    if (!picked) return;
+    await reportSighting.mutateAsync(picked);
+    setPicked(null);
+  }
+
   const count = sightings.length;
   return (
     <div className="relative h-full">
@@ -36,6 +45,8 @@ export function MapPage() {
         viewer={viewer}
         apiKey={env.googleMaps.apiKey}
         mapId={env.googleMaps.mapId}
+        picked={picked}
+        onPick={setPicked}
       />
 
       <header
@@ -58,14 +69,20 @@ export function MapPage() {
         variant="ghost"
         size="icon-lg"
         aria-label="Show my location"
-        className={`absolute right-3 bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+5.5rem)] z-[1000] size-12 rounded-full ${floating} [&_svg:not([class*='size-'])]:size-5`}
+        className={`absolute right-3 bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+7.75rem)] z-[1000] size-12 rounded-full ${floating} [&_svg:not([class*='size-'])]:size-5`}
         onClick={() => void getCurrentPosition().then(setViewer, () => {})}
       >
         <LocateFixed />
       </Button>
 
       <div className="absolute inset-x-4 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[1000] flex justify-center">
-        <ReportButton onReport={report} />
+        <ReportControls
+          onReport={report}
+          picked={picked !== null}
+          onReportPicked={reportPicked}
+          onCancelPick={() => setPicked(null)}
+          canPick={canPick}
+        />
       </div>
     </div>
   );
