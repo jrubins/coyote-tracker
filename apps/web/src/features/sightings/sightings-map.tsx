@@ -13,9 +13,9 @@ import type { Position } from './current-position';
 import { createSingleTap } from './single-tap';
 import { timeAgo } from './time-ago';
 
-/** Continental US, for when we don't know where the viewer is. */
-const DEFAULT_CENTER = { lat: 39.5, lng: -98.35 };
-const DEFAULT_ZOOM = 4;
+/** Skokie, IL, for when we don't know where the viewer is: zoomed to show the whole village. */
+const DEFAULT_CENTER = { lat: 42.0334, lng: -87.7334 };
+const DEFAULT_ZOOM = 13;
 const LOCAL_ZOOM = 15;
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Round markers sit centred on their spot (Google's default anchor is the bottom edge). */
