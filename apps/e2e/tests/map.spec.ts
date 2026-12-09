@@ -24,7 +24,7 @@ test('reports a sighting with one tap', async ({ page, capture }) => {
   const count = page.getByText(sightingCount);
   const before = countSightings(await count.textContent());
 
-  await page.getByRole('button', { name: 'I saw a coyote' }).click();
+  await page.getByRole('button', { name: /^I see a coyote/ }).click();
 
   await expect(page.getByText('Thanks! Your sighting is on the map.')).toBeVisible();
   // Other tests may report at the same time, so the count only has to have grown.
@@ -39,7 +39,7 @@ test('fits a phone screen', async ({ page, capture }) => {
   await expect(page.getByRole('heading', { name: 'Coyote Tracker' })).toBeVisible();
   await expect(page.getByRole('img', { name: 'Map unavailable' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Show my location' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'I saw a coyote' })).toBeInViewport();
+  await expect(page.getByRole('button', { name: /^I see a coyote/ })).toBeInViewport();
   await capture('map-phone');
 });
 
@@ -47,7 +47,7 @@ test('explains when location access is denied', async ({ page, context }) => {
   await context.clearPermissions();
   await page.goto('/');
 
-  await page.getByRole('button', { name: 'I saw a coyote' }).click();
+  await page.getByRole('button', { name: /^I see a coyote/ }).click();
 
   await expect(page.getByText('Allow location access to report a sighting')).toBeVisible();
 });
