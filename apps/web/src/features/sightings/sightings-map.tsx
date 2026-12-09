@@ -12,7 +12,8 @@ import { timeAgo } from './time-ago';
 const DEFAULT_CENTER = { lat: 42.0334, lng: -87.7334 };
 const DEFAULT_ZOOM = 13;
 const LOCAL_ZOOM = 15;
-const DAY_MS = 24 * 60 * 60 * 1000;
+/** Pins this recent stand out: the coyote may well still be nearby. Older ones are faded. */
+const FRESH_MS = 2 * 60 * 60 * 1000;
 /** Round markers sit centred on their spot (Google's default anchor is the bottom edge). */
 const CENTERED = { anchorLeft: '-50%', anchorTop: '-50%' };
 
@@ -36,7 +37,7 @@ interface SightingsMapProps {
 }
 
 /**
- * The map of recent sightings. Pins from the last 24 hours are larger; older ones are faded.
+ * The map of recent sightings. Pins from the last 2 hours are larger; older ones are faded.
  * Tapping a pin shows its details; tapping the map picks a spot to report.
  */
 export function SightingsMap({
@@ -162,7 +163,7 @@ function Pins({
 }) {
   return sightings.map((sighting) => {
     const age = timeAgo(sighting.createdAt, now);
-    const fresh = now.getTime() - new Date(sighting.createdAt).getTime() < DAY_MS;
+    const fresh = now.getTime() - new Date(sighting.createdAt).getTime() < FRESH_MS;
     const selected = sighting.id === selectedId;
     return (
       <AdvancedMarker
