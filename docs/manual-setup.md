@@ -46,7 +46,7 @@ tokens. Terraform (`infra/`) handles everything else.
       `TF_STATE_BUCKET` = `terraform-state`, `CLOUDFLARE_ACCOUNT_ID` = your Cloudflare
       account ID.
 - [ ] **First apply**: [Actions → Infrastructure](https://github.com/jrubins/coyote-tracker/actions/workflows/infra.yml)
-      → **Run workflow** on `main`. Then redeploy both Vercel projects once.
+      → **Run workflow** on `main`. It also deploys both Vercel projects.
 
 ## 2. Credentials
 
