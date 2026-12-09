@@ -23,7 +23,7 @@ export function MapPage() {
   const tapDelay = useTapDelay();
   const canPick = Boolean(env.googleMaps.apiKey && env.googleMaps.mapId);
 
-  // Centre the map on the viewer when they allow it; otherwise it shows the whole country.
+  // Centre the map on the viewer when they allow it; otherwise it shows Skokie.
   useEffect(() => {
     getCurrentPosition().then(setViewer, () => {});
   }, []);
