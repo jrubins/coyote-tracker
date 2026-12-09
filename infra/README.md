@@ -15,8 +15,8 @@ Everything the app runs on, as code. GitHub Actions runs it
 `DATABASE_URL` is read from Neon at apply time (an _ephemeral_ resource) and sent to Vercel as
 a _write-only_ value.
 
-**Not managed here:** WorkOS. Its Terraform provider can't configure AuthKit yet, so that stays
-a manual checklist in [`docs/manual-setup.md`](../docs/manual-setup.md). Cloudflare is used only for
+**Not deployed:** sign-in (WorkOS). The app is public, so production sets no WorkOS settings
+and the API runs with only its public routes. Cloudflare is used only for
 the state bucket for now; DNS comes in when there's a custom domain.
 
 ## What runs when
@@ -33,7 +33,7 @@ so the old code keeps working until the new code is live (add first, remove late
 
 ## One-time setup and manual steps
 
-Accounts, tokens and WorkOS settings are tracked as a checklist in
+Accounts and tokens are tracked as a checklist in
 [`docs/manual-setup.md`](../docs/manual-setup.md), with links, required scopes and expiry
 dates. Update that file whenever a manual step is done or changes.
 

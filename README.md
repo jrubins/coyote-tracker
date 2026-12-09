@@ -212,9 +212,10 @@ Create **two Vercel projects** from this repo:
    (`scripts/build-vercel.ts`) copies `src/vercel.ts` and every file it can load, unchanged,
    into a Build Output API function that serves every path. Nothing is compiled: Node 26 runs
    the `.ts` sources directly, as in development. Set `DATABASE_URL` (Neon's **pooled**
-   connection string), `WEB_URL` and `CORS_ORIGINS` (the web URL), `WORKOS_CLIENT_ID`,
-   `WORKOS_API_KEY`, `WORKOS_COOKIE_PASSWORD`, `AUTHKIT_DOMAIN`, `MCP_RESOURCE_URL`
-   (`<API URL>/mcp`), optionally `ALLOWED_USER_IDS`, and the `SENTRY_*` variables. Never set `AUTH_TEST_SECRET` there.
+   connection string), `WEB_URL` and `CORS_ORIGINS` (the web URL), and the `SENTRY_*`
+   variables. Sign-in is optional: to turn it on, also set all of `WORKOS_CLIENT_ID`,
+   `WORKOS_API_KEY`, `WORKOS_COOKIE_PASSWORD`, `AUTHKIT_DOMAIN` and `MCP_RESOURCE_URL`
+   (`<API URL>/mcp`), and optionally `ALLOWED_USER_IDS`. Never set `AUTH_TEST_SECRET` there.
 
 **Database:** create a Neon project on Postgres 19, preferably through Vercel's Neon
 integration, which can give each preview deployment its own database branch. Run migrations
