@@ -5,7 +5,7 @@ import { SightingDetails } from './sighting-details';
 const meta = {
   title: 'Sightings/SightingDetails',
   component: SightingDetails,
-  args: { age: '5 minutes ago' },
+  args: { age: '5 minutes ago', onClose: fn() },
 } satisfies Meta<typeof SightingDetails>;
 
 export default meta;
@@ -13,10 +13,12 @@ type Story = StoryObj<typeof meta>;
 
 /** Someone else's sighting: just when it was seen. */
 export const Others: Story = {
-  play: async ({ canvasElement }) => {
+  play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByText('Coyote seen 5 minutes ago')).toBeInTheDocument();
     await expect(canvas.queryByRole('button', { name: 'Delete' })).not.toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: 'Close' }));
+    await expect(args.onClose).toHaveBeenCalledOnce();
   },
 };
 

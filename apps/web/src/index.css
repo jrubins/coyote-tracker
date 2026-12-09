@@ -114,30 +114,14 @@
   opacity: 0.55;
   filter: saturate(0.6);
 }
-/* A soft ring pulses around sightings from the last 24 hours. */
-.sighting-pin-fresh::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  border: 2px solid var(--brand);
-  animation: sighting-pulse 2s ease-out infinite;
-}
-@keyframes sighting-pulse {
-  from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(2.2);
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .sighting-pin-fresh::after {
-    animation: none;
-    opacity: 0;
-  }
+/* The pin whose details are showing. */
+.sighting-pin-selected {
+  opacity: 1;
+  filter: none;
+  transform: scale(1.2);
+  box-shadow:
+    0 0 0 3px var(--brand),
+    0 2px 8px rgb(0 0 0 / 0.3);
 }
 /* The spot picked by tapping the map, before it's reported. */
 .picked-pin {
