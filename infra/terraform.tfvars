@@ -2,4 +2,4 @@
 project_name        = "coyote-tracker" # base name for Vercel, Neon and Sentry projects
 github_owner        = "jrubins"        # GitHub user or organization
 github_repository   = "coyote-tracker" # this repository's name
-sentry_organization = "CHANGE-ME"      # Sentry organization slug
+sentry_organization = "jonbox"         # Sentry organization slug
