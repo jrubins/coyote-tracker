@@ -24,6 +24,11 @@
   --input: oklch(0.92 0.004 286.32);
   --ring: oklch(0.705 0.015 286.067);
   --chart-1: oklch(0.646 0.222 41.116);
+  /* Coyote orange: the report button and map pins. */
+  --brand: oklch(0.56 0.17 42);
+  --brand-foreground: oklch(0.99 0 0);
+  /* The viewer's own location, like phone map apps. */
+  --viewer: oklch(0.62 0.19 255);
 }
 
 .dark {
@@ -46,6 +51,9 @@
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(0.552 0.016 285.938);
   --chart-1: oklch(0.488 0.243 264.376);
+  --brand: oklch(0.72 0.17 50);
+  --brand-foreground: oklch(0.15 0 0);
+  --viewer: oklch(0.7 0.16 255);
 }
 
 @theme inline {
@@ -72,6 +80,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-chart-1: var(--chart-1);
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-viewer: var(--viewer);
 }
 
 @layer base {
@@ -83,19 +94,72 @@
   }
 }
 
-/* Map pins (Leaflet draws them outside React, so they're styled here). */
+/* Map pins and Leaflet chrome. Leaflet draws these outside React, so they're styled here. */
 .sighting-pin {
-  border: 3px solid var(--background);
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--background);
   border-radius: 9999px;
-  background: var(--chart-1);
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.4);
+  background: var(--brand);
+  color: var(--brand-foreground);
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.3);
+}
+.sighting-pin svg {
+  width: 60%;
+  height: 60%;
 }
 .sighting-pin-older {
-  opacity: 0.5;
+  opacity: 0.55;
+  filter: saturate(0.6);
+}
+/* A soft ring pulses around sightings from the last 24 hours. */
+.sighting-pin-fresh::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 2px solid var(--brand);
+  animation: sighting-pulse 2s ease-out infinite;
+}
+@keyframes sighting-pulse {
+  from {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  to {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sighting-pin-fresh::after {
+    animation: none;
+    opacity: 0;
+  }
 }
 .viewer-dot {
-  fill: var(--primary);
-  fill-opacity: 1;
-  stroke: var(--background);
-  stroke-width: 3;
+  border: 3px solid white;
+  border-radius: 9999px;
+  background: var(--viewer);
+  box-shadow:
+    0 0 0 8px color-mix(in oklch, var(--viewer) 20%, transparent),
+    0 1px 4px rgb(0 0 0 / 0.35);
+}
+.leaflet-container {
+  font-family: inherit;
+  background: var(--muted);
+}
+.leaflet-popup-content-wrapper {
+  border-radius: var(--radius-xl);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.18);
+}
+.leaflet-popup-content {
+  margin: 10px 14px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.leaflet-control-attribution.leaflet-control {
+  border-radius: var(--radius-md) 0 0 0;
+  background: color-mix(in oklch, var(--background) 75%, transparent);
+  font-size: 10px;
 }

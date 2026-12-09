@@ -1,10 +1,15 @@
 import { SIGHTING_WINDOW_DAYS } from '@app/shared';
 import { useSuspenseQuery } from '@tanstack/react-query';
+import { LocateFixed, PawPrint } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { Button } from '@/components/ui/button';
 import { getCurrentPosition, type Position } from '@/features/sightings/current-position';
 import { sightingsQueryOptions, useReportSighting } from '@/features/sightings/queries';
 import { ReportButton } from '@/features/sightings/report-button';
 import { SightingsMap } from '@/features/sightings/sightings-map';
+
+/** Floating controls share one look: a frosted card over the map. */
+const floating = 'bg-background/85 shadow-lg ring-1 ring-black/5 backdrop-blur-md';
 
 export function MapPage() {
   const { data: sightings } = useSuspenseQuery(sightingsQueryOptions);
@@ -25,14 +30,35 @@ export function MapPage() {
   const count = sightings.length;
   return (
     <div className="relative h-full">
-      <h1 className="sr-only">Coyote sightings</h1>
       <SightingsMap sightings={sightings} viewer={viewer} />
-      <p className="bg-background absolute top-3 left-1/2 z-[1000] -translate-x-1/2 rounded-full px-3 py-1 text-sm shadow">
-        {count === 0
-          ? `No sightings in the last ${SIGHTING_WINDOW_DAYS} days`
-          : `${count} ${count === 1 ? 'sighting' : 'sightings'} in the last ${SIGHTING_WINDOW_DAYS} days`}
-      </p>
-      <div className="absolute inset-x-0 bottom-8 z-[1000] flex justify-center">
+
+      <header
+        className={`absolute inset-x-3 top-[max(0.75rem,env(safe-area-inset-top))] z-[1000] mx-auto flex max-w-sm items-center gap-3 rounded-2xl px-4 py-3 ${floating}`}
+      >
+        <span className="bg-brand text-brand-foreground grid size-9 shrink-0 place-items-center rounded-xl">
+          <PawPrint className="size-5" aria-hidden />
+        </span>
+        <div className="min-w-0">
+          <h1 className="text-base leading-tight font-semibold">Coyote Tracker</h1>
+          <p className="text-muted-foreground text-sm leading-tight">
+            {count === 0
+              ? `No sightings in the last ${SIGHTING_WINDOW_DAYS} days`
+              : `${count} ${count === 1 ? 'sighting' : 'sightings'} in the last ${SIGHTING_WINDOW_DAYS} days`}
+          </p>
+        </div>
+      </header>
+
+      <Button
+        variant="ghost"
+        size="icon-lg"
+        aria-label="Show my location"
+        className={`absolute right-3 bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+5.5rem)] z-[1000] size-12 rounded-full ${floating} [&_svg:not([class*='size-'])]:size-5`}
+        onClick={() => void getCurrentPosition().then(setViewer, () => {})}
+      >
+        <LocateFixed />
+      </Button>
+
+      <div className="absolute inset-x-4 bottom-[max(1.5rem,env(safe-area-inset-bottom))] z-[1000] flex justify-center">
         <ReportButton onReport={report} />
       </div>
     </div>

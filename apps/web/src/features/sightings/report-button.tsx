@@ -1,3 +1,4 @@
+import { CircleAlert, CircleCheck, LoaderCircle, PawPrint } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 
@@ -29,29 +30,44 @@ export function ReportButton({ onReport }: ReportButtonProps) {
     }
   }
 
+  const shown = status.state === 'done' || status.state === 'failed';
   return (
-    <div className="flex flex-col items-center gap-2">
+    <div className="flex w-full flex-col items-center gap-3">
       <p
         role="status"
         className={
-          status.state === 'done' || status.state === 'failed'
-            ? 'bg-background rounded-md px-3 py-1.5 text-sm shadow'
+          shown
+            ? 'bg-background/90 flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium shadow-lg backdrop-blur-md'
             : 'sr-only'
         }
       >
-        {status.state === 'done'
-          ? 'Thanks! Your sighting is on the map.'
-          : status.state === 'failed'
-            ? status.message
-            : ''}
+        {status.state === 'done' ? (
+          <>
+            <CircleCheck className="text-brand size-4" aria-hidden />
+            Thanks! Your sighting is on the map.
+          </>
+        ) : status.state === 'failed' ? (
+          <>
+            <CircleAlert className="text-destructive size-4" aria-hidden />
+            {status.message}
+          </>
+        ) : null}
       </p>
       <Button
-        size="lg"
-        className="h-14 rounded-full px-8 text-base shadow-lg"
+        className="bg-brand text-brand-foreground hover:bg-brand/90 focus-visible:ring-brand/40 h-16 w-full max-w-sm rounded-full text-lg font-semibold shadow-xl transition-transform active:scale-[0.98] [&_svg:not([class*='size-'])]:size-6"
         disabled={status.state === 'reporting'}
         onClick={() => void report()}
       >
-        {status.state === 'reporting' ? 'Reporting…' : 'I saw a coyote'}
+        {status.state === 'reporting' ? (
+          <>
+            <LoaderCircle className="animate-spin motion-reduce:animate-none" aria-hidden />
+            Reporting…
+          </>
+        ) : (
+          <>
+            <PawPrint aria-hidden />I saw a coyote
+          </>
+        )}
       </Button>
     </div>
   );
