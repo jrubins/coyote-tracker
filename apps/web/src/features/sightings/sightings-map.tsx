@@ -8,14 +8,14 @@ import {
 } from '@vis.gl/react-google-maps';
 import { cn } from 'cn';
 import { MapPin, MapPinOff, PawPrint } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Position } from './current-position';
 import { createSingleTap } from './single-tap';
 import { timeAgo } from './time-ago';
 
-/** Continental US, for when we don't know where the viewer is. */
-const DEFAULT_CENTER = { lat: 39.5, lng: -98.35 };
-const DEFAULT_ZOOM = 4;
+/** Skokie, IL, for when we don't know where the viewer is: zoomed to show the whole village. */
+const DEFAULT_CENTER = { lat: 42.0334, lng: -87.7334 };
+const DEFAULT_ZOOM = 13;
 const LOCAL_ZOOM = 15;
 const DAY_MS = 24 * 60 * 60 * 1000;
 /** Round markers sit centred on their spot (Google's default anchor is the bottom edge). */
@@ -34,6 +34,8 @@ interface SightingsMapProps {
   /** Called with the tapped spot when the map is tapped. */
   onPick?: (position: Position) => void;
   now?: Date;
+  /** How long a tap waits for a second tap before it picks a spot. */
+  tapDelay?: number;
 }
 
 /**
@@ -48,9 +50,10 @@ export function SightingsMap({
   picked,
   onPick,
   now,
+  tapDelay,
 }: SightingsMapProps) {
   // Taps wait briefly before picking a spot, so a double-tap to zoom doesn't drop a pin.
-  const [taps] = useState(() => createSingleTap());
+  const taps = useMemo(() => createSingleTap(tapDelay), [tapDelay]);
   useEffect(() => taps.cancel, [taps]);
 
   if (!apiKey || !mapId) {
