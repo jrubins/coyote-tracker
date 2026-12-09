@@ -10,6 +10,7 @@ import { cn } from 'cn';
 import { MapPin, MapPinOff, PawPrint } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Position } from './current-position';
+import { SightingDetails } from './sighting-details';
 import { createSingleTap } from './single-tap';
 import { timeAgo } from './time-ago';
 
@@ -34,6 +35,10 @@ interface SightingsMapProps {
   /** Called with the tapped spot when the map is tapped. */
   onPick?: (position: Position) => void;
   now?: Date;
+  /** IDs of sightings this browser reported: their pins offer Delete. */
+  mine?: ReadonlySet<number>;
+  /** Deletes one of `mine`. Rejects with a readable message. */
+  onDelete?: (id: number) => Promise<unknown>;
 }
 
 /**
@@ -48,6 +53,8 @@ export function SightingsMap({
   picked,
   onPick,
   now,
+  mine,
+  onDelete,
 }: SightingsMapProps) {
   // Taps wait briefly before picking a spot, so a double-tap to zoom doesn't drop a pin.
   const [taps] = useState(() => createSingleTap());
@@ -83,7 +90,7 @@ export function SightingsMap({
         onDblclick={taps.cancel}
         onZoomChanged={taps.cancel}
       >
-        <Pins sightings={sightings} now={now ?? new Date()} />
+        <Pins sightings={sightings} now={now ?? new Date()} mine={mine} onDelete={onDelete} />
         {viewer ? (
           <>
             <CenterOn position={viewer} />
@@ -115,7 +122,17 @@ export function SightingsMap({
   );
 }
 
-function Pins({ sightings, now }: { sightings: Sighting[]; now: Date }) {
+function Pins({
+  sightings,
+  now,
+  mine,
+  onDelete,
+}: {
+  sightings: Sighting[];
+  now: Date;
+  mine?: ReadonlySet<number>;
+  onDelete?: (id: number) => Promise<unknown>;
+}) {
   const [openId, setOpenId] = useState<number | null>(null);
   const open = sightings.find((s) => s.id === openId);
   return (
@@ -150,7 +167,18 @@ function Pins({ sightings, now }: { sightings: Sighting[]; now: Date }) {
           headerDisabled
           onClose={() => setOpenId(null)}
         >
-          <p className="text-sm font-medium">Coyote seen {timeAgo(open.createdAt, now)}</p>
+          <SightingDetails
+            key={open.id}
+            age={timeAgo(open.createdAt, now)}
+            onDelete={
+              onDelete && mine?.has(open.id)
+                ? async () => {
+                    await onDelete(open.id);
+                    setOpenId(null);
+                  }
+                : undefined
+            }
+          />
         </InfoWindow>
       ) : null}
     </>

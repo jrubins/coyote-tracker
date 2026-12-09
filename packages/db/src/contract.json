@@ -116,6 +116,13 @@
                   "codecId": "pg/float8@1",
                   "kind": "scalar"
                 }
+              },
+              "tokenHash": {
+                "nullable": true,
+                "type": {
+                  "codecId": "pg/text@1",
+                  "kind": "scalar"
+                }
               }
             },
             "relations": {},
@@ -132,6 +139,9 @@
                 },
                 "longitude": {
                   "column": "longitude"
+                },
+                "tokenHash": {
+                  "column": "tokenHash"
                 }
               },
               "namespaceId": "public",
@@ -240,6 +250,11 @@
                   "codecId": "pg/float8@1",
                   "dataType": "pg/float8",
                   "nullable": false
+                },
+                "tokenHash": {
+                  "codecId": "pg/text@1",
+                  "dataType": "pg/text",
+                  "nullable": true
                 }
               },
               "foreignKeys": [],
@@ -266,7 +281,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "1e72e16bb29de771dc4d1edaa982f14c3e6d26849f91d16f9b879876a0002377"
+    "storageHash": "76abf9f96c5ecc89c87912e0080893a37ac90e5de70ec8de3076297694e6f197"
   },
   "execution": {
     "executionHash": "89d3979e99e7943013fb09265bc1d211c0e3bf8d1c15c1797f1f6e0a2c6896cf",

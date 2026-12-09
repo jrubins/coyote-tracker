@@ -22,6 +22,9 @@ model Sighting {
   latitude  Float
   longitude Float
   createdAt DateTime @default(now()) @onCreate(now())
+  // SHA-256 of a random secret handed only to the reporter's browser, which lets that browser
+  // move or delete this sighting. Not linked to anything else. Null for older sightings.
+  tokenHash String?
 
   @@index([createdAt])
 }

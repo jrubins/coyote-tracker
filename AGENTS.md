@@ -112,7 +112,9 @@ Not enforced by tooling, so check yourself:
   `currentUserId(req)` (REST) or the MCP server's `userId`. Another user's row is a 404, never
   a 403. Only `/health`, MCP discovery, dev sign-in and `/sightings` are public.
   Coyote sightings are the exception to per-user data: the app has no accounts, so anyone
-  can report one and everyone sees them all (no `userId`; locations rounded to ~50 m).
+  can report one and everyone sees them all (no `userId`; locations rounded to ~50 m). The
+  reporting browser gets a random token (stored only as a hash) that lets it move or delete
+  its own sighting.
 - **MCP tools** mirror the REST API: same services, same shared schemas as `inputSchema`. A
   feature an AI assistant should use gets tools in `features/mcp/mcp.tools.ts` and tests in
   `apps/api/test/mcp.test.ts` (connect a real MCP client as a unique user).
