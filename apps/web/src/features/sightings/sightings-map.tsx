@@ -10,6 +10,7 @@ import { cn } from 'cn';
 import { MapPin, MapPinOff, PawPrint } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { Position } from './current-position';
+import { createSingleTap } from './single-tap';
 import { timeAgo } from './time-ago';
 
 /** Continental US, for when we don't know where the viewer is. */
@@ -48,6 +49,10 @@ export function SightingsMap({
   onPick,
   now,
 }: SightingsMapProps) {
+  // Taps wait briefly before picking a spot, so a double-tap to zoom doesn't drop a pin.
+  const [taps] = useState(() => createSingleTap());
+  useEffect(() => taps.cancel, [taps]);
+
   if (!apiKey || !mapId) {
     return (
       <div
@@ -73,8 +78,10 @@ export function SightingsMap({
         className="h-full w-full"
         onClick={(event) => {
           const latLng = event.detail.latLng;
-          if (latLng) onPick?.({ latitude: latLng.lat, longitude: latLng.lng });
+          if (latLng) taps.tap(() => onPick?.({ latitude: latLng.lat, longitude: latLng.lng }));
         }}
+        onDblclick={taps.cancel}
+        onZoomChanged={taps.cancel}
       >
         <Pins sightings={sightings} now={now ?? new Date()} />
         {viewer ? (
