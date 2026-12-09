@@ -8,7 +8,7 @@ import {
 } from '@vis.gl/react-google-maps';
 import { cn } from 'cn';
 import { MapPin, MapPinOff, PawPrint } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Position } from './current-position';
 import { createSingleTap } from './single-tap';
 import { timeAgo } from './time-ago';
@@ -34,6 +34,8 @@ interface SightingsMapProps {
   /** Called with the tapped spot when the map is tapped. */
   onPick?: (position: Position) => void;
   now?: Date;
+  /** How long a tap waits for a second tap before it picks a spot. */
+  tapDelay?: number;
 }
 
 /**
@@ -48,9 +50,10 @@ export function SightingsMap({
   picked,
   onPick,
   now,
+  tapDelay,
 }: SightingsMapProps) {
   // Taps wait briefly before picking a spot, so a double-tap to zoom doesn't drop a pin.
-  const [taps] = useState(() => createSingleTap());
+  const taps = useMemo(() => createSingleTap(tapDelay), [tapDelay]);
   useEffect(() => taps.cancel, [taps]);
 
   if (!apiKey || !mapId) {
