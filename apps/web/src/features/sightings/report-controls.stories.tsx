@@ -28,7 +28,7 @@ export const Idle: Story = {
 export const Reported: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'I saw a coyote' }));
+    await userEvent.click(canvas.getByRole('button', { name: /^I see a coyote/ }));
     await expect(args.onReport).toHaveBeenCalledOnce();
     await expect(
       await canvas.findByText('Thanks! Your sighting is on the map.'),
@@ -43,7 +43,7 @@ export const LocationDenied: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.click(canvas.getByRole('button', { name: 'I saw a coyote' }));
+    await userEvent.click(canvas.getByRole('button', { name: /^I see a coyote/ }));
     await expect(
       await canvas.findByText('Allow location access to report a sighting'),
     ).toBeInTheDocument();

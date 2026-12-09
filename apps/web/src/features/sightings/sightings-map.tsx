@@ -17,6 +17,8 @@ const DEFAULT_CENTER = { lat: 39.5, lng: -98.35 };
 const DEFAULT_ZOOM = 4;
 const LOCAL_ZOOM = 15;
 const DAY_MS = 24 * 60 * 60 * 1000;
+/** Round markers sit centred on their spot (Google's default anchor is the bottom edge). */
+const CENTERED = { anchorLeft: '-50%', anchorTop: '-50%' };
 
 interface SightingsMapProps {
   sightings: Sighting[];
@@ -82,18 +84,21 @@ export function SightingsMap({
               position={{ lat: viewer.latitude, lng: viewer.longitude }}
               clickable={false}
               zIndex={0}
+              {...CENTERED}
             >
               <div className="viewer-dot" />
             </AdvancedMarker>
           </>
         ) : null}
         {picked ? (
-          // Anchored at its bottom tip, which marks the picked spot.
+          // Anchored at its tip, which marks the picked spot: the icon's tip is 22/24 of the way down.
           <AdvancedMarker
             position={{ lat: picked.latitude, lng: picked.longitude }}
             title="Picked spot"
             clickable={false}
             zIndex={3}
+            anchorLeft="-50%"
+            anchorTop="-92%"
           >
             <MapPin className="picked-pin" aria-hidden />
           </AdvancedMarker>
@@ -117,6 +122,7 @@ function Pins({ sightings, now }: { sightings: Sighting[]; now: Date }) {
             position={{ lat: sighting.latitude, lng: sighting.longitude }}
             title={`Coyote sighting, ${age}`}
             zIndex={fresh ? 2 : 1}
+            {...CENTERED}
             onClick={() => setOpenId(sighting.id)}
           >
             <div

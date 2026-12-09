@@ -24,7 +24,7 @@ const mainButton =
   "bg-brand text-brand-foreground hover:bg-brand/90 focus-visible:ring-brand/40 h-16 min-w-0 flex-1 rounded-full text-lg font-semibold shadow-xl transition-transform active:scale-[0.98] [&_svg:not([class*='size-'])]:size-6";
 
 /**
- * How a sighting gets reported: the one-tap "I saw a coyote" button (the reporter's location),
+ * How a sighting gets reported: the one-tap "I see a coyote" button (the reporter's location),
  * or, once a spot is picked on the map, "Report a coyote here". The result is announced to
  * screen readers.
  */
@@ -106,7 +106,12 @@ export function ReportControls({
               <Reporting />
             ) : (
               <>
-                <PawPrint aria-hidden />I saw a coyote
+                <PawPrint aria-hidden />
+                {/* Says where the report goes, so people who saw one earlier tap the map instead. */}
+                <span className="flex flex-col items-start leading-tight">
+                  I see a coyote
+                  <span className="text-xs font-medium">Pins it at your location</span>
+                </span>
               </>
             )}
           </Button>

@@ -1,4 +1,4 @@
-import { SIGHTING_WINDOW_DAYS } from '@app/shared';
+import { roundCoordinate, SIGHTING_WINDOW_DAYS } from '@app/shared';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { LocateFixed, PawPrint } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -46,7 +46,11 @@ export function MapPage() {
         apiKey={env.googleMaps.apiKey}
         mapId={env.googleMaps.mapId}
         picked={picked}
-        onPick={setPicked}
+        // Snap to where the sighting will be stored (rounded for privacy), so the pin doesn't
+        // move when it's reported.
+        onPick={({ latitude, longitude }) =>
+          setPicked({ latitude: roundCoordinate(latitude), longitude: roundCoordinate(longitude) })
+        }
       />
 
       <header

@@ -11,7 +11,16 @@ export const SightingSchema = z.object({
 });
 export type Sighting = z.infer<typeof SightingSchema>;
 
-/** A one-tap report: where the reporter is. The API rounds it before storing. */
+/**
+ * Rounds a coordinate to a 0.0005° grid (about 50 m), so a report made from someone's home
+ * points at a stretch of the street, not their house. The API stores sightings rounded; the map uses it to
+ * show a picked spot where its sighting will actually land.
+ */
+export function roundCoordinate(value: number): number {
+  return Math.round(value * 2000) / 2000;
+}
+
+/** A report: where the reporter is, or a spot picked on the map. The API rounds it before storing. */
 export const CreateSightingSchema = z.object({
   latitude: z.number().min(-90).max(90),
   longitude: z.number().min(-180).max(180),
