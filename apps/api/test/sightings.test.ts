@@ -34,11 +34,11 @@ describe('sightings API', () => {
     expect(await listSightings()).toContainEqual(sighting);
   });
 
-  it('rounds the location to about 100 m', async () => {
+  it('rounds the location to about 50 m', async () => {
     const sighting = await report({ latitude: 34.0522349, longitude: -118.2436849 });
 
     expect(sighting.latitude).toBe(34.052);
-    expect(sighting.longitude).toBe(-118.244);
+    expect(sighting.longitude).toBe(-118.2435);
   });
 
   it('lists newest sightings first', async () => {
