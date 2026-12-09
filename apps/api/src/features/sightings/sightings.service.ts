@@ -1,6 +1,11 @@
 import * as Sentry from '@sentry/node';
 import type { Db } from '@app/db';
-import { SIGHTING_WINDOW_DAYS, type CreateSighting, type Sighting } from '@app/shared';
+import {
+  roundCoordinate,
+  SIGHTING_WINDOW_DAYS,
+  type CreateSighting,
+  type Sighting,
+} from '@app/shared';
 
 type SightingRow = { id: number; latitude: number; longitude: number; createdAt: Date };
 
@@ -10,14 +15,6 @@ const toSighting = (row: SightingRow): Sighting => ({
   longitude: row.longitude,
   createdAt: row.createdAt.toISOString(),
 });
-
-/**
- * Rounds a coordinate to 3 decimal places (about 100 m), so a report made from someone's
- * home never pins their exact address.
- */
-export function roundCoordinate(value: number): number {
-  return Math.round(value * 1000) / 1000;
-}
 
 const MAX_SIGHTINGS = 1000;
 
