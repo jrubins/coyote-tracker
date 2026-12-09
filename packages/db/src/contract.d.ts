@@ -23,7 +23,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'1e72e16bb29de771dc4d1edaa982f14c3e6d26849f91d16f9b879876a0002377'>;
+  StorageHashBase<'76abf9f96c5ecc89c87912e0080893a37ac90e5de70ec8de3076297694e6f197'>;
 export type ExecutionHash =
   ExecutionHashBase<'89d3979e99e7943013fb09265bc1d211c0e3bf8d1c15c1797f1f6e0a2c6896cf'>;
 export type ProfileHash =
@@ -322,6 +322,7 @@ export namespace Models {
     id: FieldOutputTypes['public']['Sighting']['id'];
     latitude: FieldOutputTypes['public']['Sighting']['latitude'];
     longitude: FieldOutputTypes['public']['Sighting']['longitude'];
+    tokenHash: FieldOutputTypes['public']['Sighting']['tokenHash'];
     readonly [RelationKeys]?: never;
   };
 }
@@ -435,6 +436,12 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
+                readonly tokenHash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
               uniques: readonly [];
@@ -532,6 +539,10 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
               };
+              readonly tokenHash: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
             };
             readonly relations: Record<string, never>;
             readonly storage: {
@@ -542,6 +553,7 @@ type ContractBase = Omit<
                 readonly id: { readonly column: 'id' };
                 readonly latitude: { readonly column: 'latitude' };
                 readonly longitude: { readonly column: 'longitude' };
+                readonly tokenHash: { readonly column: 'tokenHash' };
               };
             };
           };
