@@ -6,7 +6,7 @@
     "module": "esnext",
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
-    "types": ["vite/client", "@testing-library/jest-dom/vitest"],
+    "types": ["vite/client", "@testing-library/jest-dom/vitest", "google.maps"],
     "paths": { "@/*": ["./src/*"] },
     "tsBuildInfoFile": "../../node_modules/.tmp/web-app.tsbuildinfo"
   },

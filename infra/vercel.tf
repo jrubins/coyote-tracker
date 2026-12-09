@@ -38,6 +38,7 @@ resource "vercel_project_environment_variables" "web" {
       # The browser calls the API at /api on the web app's own origin (rewrite in
       # apps/web/vercel.json).
       VITE_API_URL                            = "/api"
+      VITE_GOOGLE_MAPS_MAP_ID                 = var.google_maps_map_id
       VITE_SENTRY_DSN                         = data.sentry_key.web.dsn["public"]
       VITE_SENTRY_ENVIRONMENT                 = "production"
       VITE_SENTRY_TRACES_SAMPLE_RATE          = tostring(var.sentry_traces_sample_rate)
@@ -84,6 +85,18 @@ resource "vercel_project_environment_variable" "sentry_sourcemaps_token" {
   comment          = "Uploads source maps to Sentry during builds (managed by Terraform)"
   value_wo         = var.sentry_sourcemaps_token
   value_wo_version = var.sentry_sourcemaps_token_version
+  target           = local.production
+  sensitive        = true
+}
+
+# The browser sees this key (it's built into the web app), so Google Cloud restricts it to
+# the site's address. It's still kept out of the repository and the Terraform state.
+resource "vercel_project_environment_variable" "google_maps_api_key" {
+  project_id       = vercel_project.web.id
+  key              = "VITE_GOOGLE_MAPS_API_KEY"
+  comment          = "Google Maps browser key (managed by Terraform)"
+  value_wo         = var.google_maps_api_key
+  value_wo_version = var.google_maps_api_key_version
   target           = local.production
   sensitive        = true
 }
