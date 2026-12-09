@@ -1,5 +1,5 @@
-/** How long to wait for a second tap: about as long as a double-tap takes on a phone. */
-export const DOUBLE_TAP_MS = 350;
+/** How long to wait for a second tap before a tap drops a pin: chosen by feel on a phone. */
+export const DOUBLE_TAP_MS = 200;
 
 /**
  * Turns map taps into deliberate single taps. A tap counts only if no second tap, double-tap

@@ -7,8 +7,6 @@ import { getCurrentPosition, type Position } from '@/features/sightings/current-
 import { sightingsQueryOptions, useReportSighting } from '@/features/sightings/queries';
 import { ReportControls } from '@/features/sightings/report-controls';
 import { SightingsMap } from '@/features/sightings/sightings-map';
-import { useTapDelay } from '@/features/sightings/tap-delay';
-import { TapDelayTuner } from '@/features/sightings/tap-delay-tuner';
 import { env } from '@/lib/env';
 
 /** Floating controls share one look: a frosted card over the map. */
@@ -20,7 +18,6 @@ export function MapPage() {
   const [viewer, setViewer] = useState<Position | null>(null);
   // A spot tapped on the map, waiting for "Report a coyote here".
   const [picked, setPicked] = useState<Position | null>(null);
-  const tapDelay = useTapDelay();
   const canPick = Boolean(env.googleMaps.apiKey && env.googleMaps.mapId);
 
   // Centre the map on the viewer when they allow it; otherwise it shows Skokie.
@@ -49,7 +46,6 @@ export function MapPage() {
         apiKey={env.googleMaps.apiKey}
         mapId={env.googleMaps.mapId}
         picked={picked}
-        tapDelay={tapDelay.delay}
         // Snap to where the sighting will be stored (rounded for privacy), so the pin doesn't
         // move when it's reported.
         onPick={({ latitude, longitude }) =>
@@ -72,12 +68,6 @@ export function MapPage() {
           </p>
         </div>
       </header>
-
-      {tapDelay.tuning ? (
-        <div className="absolute inset-x-3 top-[calc(max(0.75rem,env(safe-area-inset-top))+4.5rem)] z-[1000] mx-auto max-w-sm">
-          <TapDelayTuner delay={tapDelay.delay} onChange={tapDelay.change} />
-        </div>
-      ) : null}
 
       <Button
         variant="ghost"
